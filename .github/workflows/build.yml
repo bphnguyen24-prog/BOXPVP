@@ -12,7 +12,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.2.1'
-      - run: unzip -o pvpclient-2.0-mc1.21.11.zip -d mod
+      - run: unzip -o "$(ls pvpclient-*.zip | sort -V | tail -1)" -d mod
       - run: gradle build
         working-directory: mod
       - uses: actions/upload-artifact@v4
